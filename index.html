@@ -45,6 +45,7 @@ svg { width:1.2em; height:1.2em; fill:none; stroke:currentColor; stroke-width:1.
 .brand img { flex:none; width:auto; height:54px }
 .brand span { display:flex; flex-direction:column; border-left:1px solid #cfdaea; padding-left:15px }
 .brand strong { font-size:22px; line-height:1.35; letter-spacing:.075em; font-weight:700; color:#0b316a }
+.brand:hover strong,.brand:focus-visible strong { color:var(--blue) }
 .brand small { font:14.5px/1.45 Georgia,"Times New Roman",serif; color:#375478; margin-top:1px }
 :lang(en) .brand strong { font-size:19px; letter-spacing:-.01em }
 :lang(en) .brand small { font-size:13px }
@@ -219,6 +220,11 @@ footer p { color:#cddbf0; font-size:15px; line-height:1.9 }
 footer a { display:inline-flex; gap:8px; color:#a5d1ff }
 footer a:hover { color:white }
 .footer-main a { margin:17px 22px 0 0; font-size:15px }
+#external-links,.external-list { display:flex; align-items:center; flex-wrap:wrap; gap:10px clamp(22px,3vw,48px) }
+#external-links { border-top:1px solid #ffffff26; padding:20px 0; font-size:15px }
+#external-heading { margin:0; font-size:16px }
+.external-list a { min-height:32px; gap:6px }
+.external-list a:hover { text-decoration:underline; text-underline-offset:4px }
 .foot { border-top:1px solid #ffffff26; padding:22px 0; font-size:14px; color:#b5c6dc; gap:24px }
 .foot a { color:inherit }
 .back { margin-left:auto }
@@ -302,6 +308,8 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
   .tools,.foot { flex-wrap:wrap }
   .query { flex-basis:100% }
   .footer-main { grid-template-columns:1fr; gap:32px }
+  #external-links { align-items:stretch; flex-direction:column; padding-block:24px }
+  #external-heading { font-size:18px }
   h1 { font-size:40px }
   .translation { font-size:18px }
   .lead,html:lang(en) .lead { max-width:21em }
@@ -373,8 +381,9 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
   #clear { padding-inline:2px }
   .citation { font-size:14px }
   .footer-main { padding:38px 0 }
+  .external-list { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:5px 16px }
+  .external-list a { min-height:40px; justify-self:start; font-size:14px }
   .foot { gap:15px; font-size:13px }
-  .foot>span { flex-basis:100% }
   .copy { padding:25px 22px }
   .bio h2 small { display:block; margin:4px 0 }
 }
@@ -416,7 +425,7 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
   <a class="skip" href="#home" data-en="Skip to content">跳到正文</a>
   <header id="masthead">
     <div class="wrap bar">
-      <a class="brand" href="#home">
+      <a class="brand" href="https://lxy.aust.edu.cn/section.jsp?urltype=tree.TreeTempUrl&amp;wbtreeid=1283" target="_blank" rel="noopener noreferrer" aria-label="基础物理研究中心主页（在新标签页打开）">
         <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDggMTEwIiB3aWR0aD0iNDk2IiBoZWlnaHQ9IjIyMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9Im5hbWUiPgogIDx0aXRsZSBpZD0ibmFtZSI+QVVTVCBDRlAgwrcg5Z+656GA54mp55CG56CU56m25Lit5b+DPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0id2F2ZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMTk1M2M4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjMTE3OWU0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwYTlkNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHBhdGggZmlsbD0iIzBiMzI2ZCIgZD0iTTEwNCA1NUE0OSA0OSAwIDEgMSA3NS43MSAxMC41OUw3MC42NCAyMS40N0EzNyAzNyAwIDEgMCA5MiA1NVoiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI3dhdmUpIiBkPSJNNiA1NUM2IDM4IDE3IDI2IDMwIDI2QzU1IDI2IDU5IDcyIDgwIDcyQzg2IDcyIDkyIDY0IDkyIDU1SDEwNEMxMDQgNzIgOTMgODQgODAgODRDNTUgODQgNTEgMzggMzAgMzhDMjQgMzggMTggNDYgMTggNTVaIi8+CiAgPGNpcmNsZSBjeD0iOTEuMjciIGN5PSIzMS45IiByPSIxMSIgZmlsbD0iIzAwYTlkNCIvPgoKICA8IS0tIEFVU1QgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIwIDEwKSIgZmlsbD0iIzE1NWZiZCI+CiAgICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0wIDI0IDkuOSAwSDE2TDI2IDI0SDIwLjJMMTguMiAxOC45SDcuNUw1LjUgMjRaTTkuMiAxNC40SDE2LjVMMTIuOSA1LjJaIi8+CiAgICA8cGF0aCBkPSJNMzUgMEg0MC42VjEzLjZDNDAuNiAxNy42IDQyLjQgMTkuNyA0NiAxOS43UzUxLjQgMTcuNiA1MS40IDEzLjZWMEg1N1YxMy45QzU3IDIwLjkgNTMgMjQuNSA0NiAyNC41UzM1IDIwLjkgMzUgMTMuOVoiLz4KICAgIDxwYXRoIGQ9Ik02OCAyMC45IDcwLjMgMTYuN0M3Mi44IDE4LjcgNzUuNyAxOS44IDc5LjMgMTkuOCA4Mi4xIDE5LjggODMuNSAxOC45IDgzLjUgMTcuMyA4My41IDE1LjUgODEuOSAxNSA3OCAxNC4yIDcyLjMgMTMuMSA2OC45IDExLjUgNjguOSA3LjEgNjguOSAyLjIgNzMuMy0uNSA3OS4xLS41IDgyLjgtLjUgODYgMC42IDg4LjQgMi4zTDg2LjEgNi41QzgzLjkgNSA4MS40IDQuMSA3OC45IDQuMSA3NS45IDQuMSA3NC41IDUuMSA3NC41IDYuNSA3NC41IDggNzUuOCA4LjggODAuNCA5LjYgODYuNSAxMC44IDg5LjEgMTIuNyA4OS4xIDE2LjkgODkuMSAyMS44IDg0LjggMjQuNSA3OSAyNC41IDc0LjcgMjQuNSA3MC44IDIzLjMgNjggMjAuOVoiLz4KICAgIDxwYXRoIGQ9Ik05OSAwSDEyMVY0LjlIMTEyLjhWMjRIMTA3LjJWNC45SDk5WiIvPgogIDwvZz4KICA8IS0tIENGUCAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTkgNTMpIiBmaWxsPSIjMGIzMjZkIj4KICAgIDxwYXRoIGQ9Ik00Mi4zIDguNyAzNC42IDE1LjRDMzEuNCAxMS43IDI4LjIgMTAgMjMuNyAxMCAxNi4zIDEwIDExLjEgMTUuNSAxMS4xIDIzLjVTMTYuMyAzNyAyMy43IDM3QzI4LjIgMzcgMzEuOCAzNS4yIDM1IDMxLjVMNDIuNiAzOC4yQzM3LjkgNDQgMzEuNiA0Ny4yIDIzLjIgNDcuMiA5LjcgNDcuMiAwIDM3LjEgMCAyMy41UzkuNy0uMiAyMy4zLS4yQzMxLjctLjIgMzcuOSAyLjkgNDIuMyA4LjdaIi8+CiAgICA8cGF0aCBkPSJNNDguNCAxSDgxVjEwLjRINTkuMlYxOS45SDc4VjI5LjNINTkuMlY0Nkg0OC40WiIvPgogICAgPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNODcgMUgxMDUuNkMxMTYuNCAxIDEyMy41IDcuMiAxMjMuNSAxNy4xIDEyMy41IDI3LjMgMTE1LjcgMzMuNSAxMDUuMSAzMy41SDk3LjhWNDZIODdaTTk3LjggMTAuM1YyNC4xSDEwNUMxMDkuOSAyNC4xIDExMi43IDIxLjUgMTEyLjcgMTcuMSAxMTIuNyAxMi42IDEwOS45IDEwLjMgMTA0LjkgMTAuM1oiLz4KICA8L2c+Cjwvc3ZnPgo=" width="124" height="55" alt="AUST CFP">
         <span><strong data-en="Center for Fundamental Physics">基础物理研究中心</strong>
           <small data-en="Anhui University of Science and Technology">Center for Fundamental Physics</small></span>
@@ -564,10 +573,17 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
           <a href="https://yjszs.aust.edu.cn/" target="_blank" rel="noopener"><span data-en="Graduate admissions">研究生招生网</span><svg><use href="#out"/></svg></a>
         </div>
       </div>
+      <section id="external-links" aria-labelledby="external-heading">
+        <h3 id="external-heading" data-en="External links">外部链接</h3>
+        <div class="external-list">
+          <a href="https://www.aust.edu.cn/" target="_blank" rel="noopener noreferrer"><span data-en="University">学校主页</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="https://lxy.aust.edu.cn/" target="_blank" rel="noopener noreferrer"><span data-en="School">学院主页</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="https://lxy.aust.edu.cn/section.jsp?urltype=tree.TreeTempUrl&amp;wbtreeid=1283" target="_blank" rel="noopener noreferrer"><span data-en="Center for Fundamental Physics">基础物理研究中心</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+          <a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer"><span>arXiv</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </section>
       <div class="foot">
         <span data-en="© Center for Fundamental Physics, AUST">© 安徽理工大学基础物理研究中心</span>
-        <a href="https://www.aust.edu.cn/" target="_blank" rel="noopener" data-en="University">学校主页</a>
-        <a href="https://lxy.aust.edu.cn/" target="_blank" rel="noopener" data-en="School">学院主页</a>
         <a href="#home" class="back"><span data-en="Back to top">回到顶部</span><svg><use href="#arrow"/></svg></a>
       </div>
     </div>
@@ -1127,6 +1143,9 @@ function language() {
     'Illustration of a nucleon with three quarks linked by color flux tubes that meet at a single Y-shaped junction'
   ]));
   nav.setAttribute('aria-label', t(['主导航','Main navigation']));
+  const brand = $('.brand');
+  brand.title = t(['基础物理研究中心主页（在新标签页打开）','Center for Fundamental Physics homepage (opens in a new tab)']);
+  brand.setAttribute('aria-label',brand.title);
   menu.setAttribute('aria-label',t(['导航菜单','Navigation menu']));
   $('#close-detail').setAttribute('aria-label',t(['关闭','Close']));
   $('#locale').setAttribute('aria-label', t(['Switch to English','切换到中文']));
