@@ -227,6 +227,8 @@ footer a:hover { color:white }
 .external-list a:hover { text-decoration:underline; text-underline-offset:4px }
 .foot { border-top:1px solid #ffffff26; padding:22px 0; font-size:14px; color:#b5c6dc; gap:24px }
 .foot a { color:inherit }
+.page-views { display:inline-flex; align-items:center; gap:7px; white-space:nowrap }
+.page-views b { font-variant-numeric:tabular-nums; font-weight:600; color:#fff }
 .back { margin-left:auto }
 .back svg { transform:rotate(-90deg) }
 dialog { padding:0; border:none; border-radius:13px; width:min(610px,92vw); max-height:86dvh; color:var(--navy); overscroll-behavior:contain }
@@ -384,6 +386,7 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
   .external-list { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:5px 16px }
   .external-list a { min-height:40px; justify-self:start; font-size:14px }
   .foot { gap:15px; font-size:13px }
+  .foot > span:first-child { flex-basis:100% }
   .copy { padding:25px 22px }
   .bio h2 small { display:block; margin:4px 0 }
 }
@@ -420,6 +423,7 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
     <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><ellipse cx="12" cy="12" rx="4.5" ry="9.8"/><path d="M2.2 12h19.6"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   </svg>
   <a class="skip" href="#home" data-en="Skip to content">跳到正文</a>
@@ -584,6 +588,11 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
       </section>
       <div class="foot">
         <span data-en="© Center for Fundamental Physics, AUST">© 安徽理工大学基础物理研究中心</span>
+        <span class="page-views" hidden>
+          <svg aria-hidden="true"><use href="#eye"/></svg>
+          <span data-en="Total page views">累计访问量</span>
+          <b id="view-count"></b>
+        </span>
         <a href="#home" class="back"><span data-en="Back to top">回到顶部</span><svg><use href="#arrow"/></svg></a>
       </div>
     </div>
@@ -1233,5 +1242,29 @@ window.addEventListener('scroll',highlight,{passive:true});
 window.addEventListener('hashchange',highlight);
 window.addEventListener('resize',()=>{showMenu(false);highlight();});
 language();
+
+// Keep one counter across releases, languages and in-page navigation.
+async function recordPageView() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch('https://abacus.jasoncameron.dev/hit/spin-two.github.io/aust-hep', {
+      credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store', signal:controller.signal
+    });
+    if (!response.ok) return;
+    const {value} = await response.json();
+    if (!Number.isSafeInteger(value) || value < 1) return;
+    $('#view-count').textContent = value.toLocaleString('en-US');
+    $('.page-views').hidden = false;
+  } catch {
+    // A timed-out hit may already have counted. Never retry it or show a false zero.
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+if (location.origin === 'https://spin-two.github.io' && /^\/AUST-HEP\/(?:index\.html)?$/.test(location.pathname)) {
+  if (document.prerendering) document.addEventListener('prerenderingchange', recordPageView, {once:true});
+  else recordPageView();
+}
 </script></body>
 </html>
