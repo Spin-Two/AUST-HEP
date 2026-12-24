@@ -40,7 +40,7 @@ svg { width:1.2em; height:1.2em; fill:none; stroke:currentColor; stroke-width:1.
 .bar,.brand,nav,#locale,.actions,.section-head,h2,.more,.topic-articles,.identity,.mail,.links,.citation,.tools,.query,.item,.foot,footer a,.primary,.secondary,.reading {
   display:flex; align-items:center
 }
-.bar { height:var(--head); gap:clamp(20px,2.3vw,40px) }
+.bar { width:min(92%,1340px); height:var(--head); gap:clamp(16px,1.65vw,25px) }
 .brand { gap:14px; margin-right:auto; white-space:nowrap }
 .brand img { flex:none; width:auto; height:54px }
 .brand span { display:flex; flex-direction:column; border-left:1px solid #cfdaea; padding-left:15px }
@@ -49,7 +49,7 @@ svg { width:1.2em; height:1.2em; fill:none; stroke:currentColor; stroke-width:1.
 .brand small { font:14.5px/1.45 Georgia,"Times New Roman",serif; color:#375478; margin-top:1px }
 :lang(en) .brand strong { font-size:19px; letter-spacing:-.01em }
 :lang(en) .brand small { font-size:13px }
-nav { height:100%; gap:clamp(20px,2.1vw,38px); white-space:nowrap; font-size:16px; font-weight:500 }
+nav { height:100%; gap:clamp(14px,1.55vw,24px); white-space:nowrap; font-size:16px; font-weight:500 }
 nav a { height:100%; display:grid; align-items:center; position:relative }
 nav a::after { content:""; position:absolute; left:0; right:0; bottom:0; height:3px; background:var(--blue); transform:scaleX(0); transition:transform .2s }
 nav a[aria-current],nav a:hover,#locale:hover,.more:hover,.links a:hover,.mail:hover,.paper h3 a:hover,.item a:hover,.identity:hover { color:var(--blue) }
@@ -212,6 +212,15 @@ html:lang(en) .item { grid-template-columns:102px 96px 1fr auto }
 .outlets svg { color:var(--blue); width:15px; height:15px }
 .item a:hover { text-decoration:underline; text-underline-offset:3px }
 time { color:var(--muted); font-weight:400 }
+.activity { margin:0; display:grid; grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr); background:#f3f7fc; border-radius:12px }
+.activity-photo { position:relative; align-self:center; display:block; width:100%; border-radius:12px 0 0 12px; overflow:hidden; cursor:zoom-in }
+.activity-photo img { display:block; width:100%; height:auto }
+.photo-expand { position:absolute; right:16px; bottom:16px; display:flex; align-items:center; gap:6px; color:white; font-size:14px; background:#071c3ccb; padding:7px 14px; border-radius:24px }
+.activity-photo:hover .photo-expand,.activity-photo:focus-visible .photo-expand { background:var(--blue) }
+.activity figcaption { align-self:center; padding:clamp(24px,2.6vw,42px) }
+.activity time { display:flex; align-items:center; gap:8px; color:var(--blue); font-size:15px; font-weight:500 }
+.activity h3 { margin:12px 0; font-size:clamp(24px,2.1vw,32px) }
+.activity p { color:var(--muted); line-height:1.8; text-wrap:pretty }
 footer { background:#071c3c; color:white }
 .footer-main { display:grid; grid-template-columns:1.2fr 1fr; gap:8%; padding:54px 0 48px }
 footer h2,footer h3 { font-size:23px; font-weight:600; line-height:1.4; margin-bottom:16px }
@@ -233,7 +242,13 @@ footer a:hover { color:white }
 .back svg { transform:rotate(-90deg) }
 dialog { padding:0; border:none; border-radius:13px; width:min(610px,92vw); max-height:86dvh; color:var(--navy); overscroll-behavior:contain }
 dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
-#close-detail { position:absolute; right:14px; top:14px; background:white; border:1px solid var(--line); border-radius:50%; width:36px; height:36px; display:grid; place-items:center }
+#close-detail,#close-photo { position:absolute; right:14px; top:14px; background:white; border:1px solid var(--line); border-radius:50%; width:36px; height:36px; display:grid; place-items:center }
+#photo-viewer { width:100vw; height:100dvh; max-width:none; max-height:none; border-radius:0; background:transparent; overflow:hidden }
+#photo-viewer::backdrop { background:#030e22f2 }
+#close-photo { z-index:1; width:44px; height:44px }
+.photo-stage { display:flex; width:100%; height:100%; overflow:auto; overscroll-behavior:contain }
+.photo-stage img { flex:none; margin:auto; width:min(96vw,122dvh,2160px); height:auto; cursor:zoom-in }
+.photo-stage.zoomed img { width:min(2160px,max(190vw,1300px)); cursor:zoom-out }
 .copy { padding:30px 36px 36px }
 .copy h2 { font-size:26px }
 .copy h3 { font-size:18px; margin:20px 0 10px }
@@ -244,7 +259,7 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
 @media(min-width:1760px) {
   .hero { min-height:37vw }
 }
-@media(min-width:1151px) and (max-width:1440px) {
+@media(min-width:1251px) and (max-width:1440px) {
   .bar { width:92%; gap:20px }
   .bar nav { gap:clamp(14px,1.36vw,20px); font-size:15px }
   .brand img { height:49px }
@@ -262,7 +277,7 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
   .person { padding:0 }
   .identity small { display:block; margin:3px 0 }
 }
-@media(max-width:1150px) {
+@media(max-width:1250px) {
   :root { --head:72px }
   .brand img { height:46px }
   nav { display:none; position:absolute; left:0; right:0; top:100%; background:white; height:auto; padding:12px 5% 18px; box-shadow:0 12px 15px #01133216; gap:0; border-top:1px solid var(--line); max-height:calc(100dvh - var(--head)); overflow:auto }
@@ -285,6 +300,11 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
   .item { gap:15px }
 }
 @media(max-width:800px) {
+  .activity { grid-template-columns:1fr }
+  .activity-photo { border-radius:12px 12px 0 0 }
+  .activity figcaption { padding:20px 22px 24px }
+  .activity h3 { margin:6px 0 }
+  .photo-expand { right:10px; bottom:10px; font-size:13px; padding:5px 10px }
   .item,html:lang(en) .item { grid-template-columns:auto 1fr; gap:7px 14px; padding:17px 0 }
   .item strong { grid-column:1/-1; font-size:16px }
   .outlets { grid-column:1/-1; flex-direction:row; gap:6px 18px; flex-wrap:wrap; align-items:center }
@@ -361,7 +381,7 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
   .section-head { margin-bottom:22px }
   h2 { font-size:25px; gap:11px }
   h2 small { font-size:11px; letter-spacing:.1em }
-  #news h2 small { display:none }
+  #news h2 small,#activities h2 small { display:none }
   #by-outlet { font-size:13px; padding-inline:6px }
   .more { font-size:13px; gap:5px }
   .topic { --inset:18px; display:flex }
@@ -424,6 +444,8 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
     <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m3 0h1M7 17h2m3 0h1"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   </svg>
   <a class="skip" href="#home" data-en="Skip to content">跳到正文</a>
@@ -442,6 +464,7 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
         <a href="#funding" data-en="Grants">科研项目</a>
         <a href="#awards" data-en="Awards">荣誉与获奖</a>
         <a href="#news" data-en="Media">媒体报道</a>
+        <a href="#activities" data-en="Activities">课题组活动</a>
         <a href="#contact" data-en="Contact">联系我们</a>
       </nav>
       <button id="locale" type="button"><svg><use href="#globe"/></svg><span data-en="中文">EN</span></button>
@@ -557,6 +580,26 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
         <div id="updates"></div>
       </div>
     </section>
+
+    <section class="block" id="activities" aria-labelledby="activities-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="activities-title"><span data-en="Group activities">课题组活动</span><small>Group Activities</small></h2>
+        </div>
+        <figure class="activity">
+          <button class="activity-photo" type="button" aria-haspopup="dialog" aria-controls="photo-viewer">
+            <img src="photos/group-dinner-20261223.webp" width="2160" height="1620" loading="lazy" decoding="async"
+                 alt="课题组聚餐合影，右上方的头像和箭头标出了唐杰的位置" data-alt-en="Group dinner photo with a portrait and arrow marking Jie Tang in the back row on the right">
+            <span class="photo-expand"><svg aria-hidden="true"><use href="#expand"/></svg><span data-en="Enlarge photo">查看大图</span></span>
+          </button>
+          <figcaption>
+            <time datetime="2026-12-23"><svg aria-hidden="true"><use href="#calendar"/></svg><span data-en="December 23, 2026">2026年12月23日</span></time>
+            <h3 data-en="Group dinner">课题组聚餐</h3>
+            <p data-en="Oops! Jie Tang was accidentally hidden behind someone in the photo. 😊">由于失误，唐杰同学被挡住了 😊</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <footer id="contact">
@@ -600,6 +643,10 @@ dialog::backdrop { background:#061738aa; backdrop-filter:blur(4px) }
   <dialog id="detail" aria-labelledby="detail-title">
     <button type="button" id="close-detail" autofocus aria-label="关闭"><svg><use href="#close"/></svg></button>
     <div id="detail-content"></div>
+  </dialog>
+  <dialog id="photo-viewer" aria-label="查看大图">
+    <button type="button" id="close-photo" autofocus aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="photo-stage"></div>
   </dialog>
 <script>// Local editorial content. Each bilingual field contains [Chinese, English].
 window.group = {
@@ -1157,6 +1204,10 @@ function language() {
     el.textContent = lang ? el.dataset.en : el.dataset.zh;
   });
   document.title = $('#headline').textContent;
+  document.querySelectorAll('[data-alt-en]').forEach(img=>{
+    img.dataset.altZh ??= img.alt;
+    img.alt = lang ? img.dataset.altEn : img.dataset.altZh;
+  });
   $('.hero-art').setAttribute('aria-label', t([
     '核子结构示意图，三个夸克各通过一条色通量管连接到共同的 Y 形结点',
     'Illustration of a nucleon with three quarks linked by color flux tubes that meet at a single Y-shaped junction'
@@ -1167,6 +1218,8 @@ function language() {
   brand.setAttribute('aria-label',brand.title);
   menu.setAttribute('aria-label',t(['导航菜单','Navigation menu']));
   $('#close-detail').setAttribute('aria-label',t(['关闭','Close']));
+  $('#close-photo').setAttribute('aria-label',t(['关闭','Close']));
+  $('#photo-viewer').setAttribute('aria-label',t(['查看大图','Enlarge photo']));
   $('#locale').setAttribute('aria-label', t(['Switch to English','切换到中文']));
   renderSections();
   renderFilters();
@@ -1238,6 +1291,38 @@ dialog.addEventListener('click',e=>{
   if (e.target === dialog) {
     const r = dialog.getBoundingClientRect();
     if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+  }
+});
+const photoViewer = $('#photo-viewer');
+const photoStage = $('.photo-stage');
+document.querySelectorAll('.activity-photo').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const photo = button.querySelector('img').cloneNode();
+    photo.loading = 'eager';
+    photo.tabIndex = 0;
+    photo.setAttribute('role','button');
+    photo.setAttribute('aria-label',t(['放大照片','Zoom in']));
+    photoStage.replaceChildren(photo);
+    photoStage.classList.remove('zoomed');
+    photoViewer.showModal();
+  });
+});
+$('#close-photo').addEventListener('click',()=>photoViewer.close());
+photoStage.addEventListener('click',e=>{
+  const photo = e.target;
+  if (photo === photoStage) return photoViewer.close();
+  const rect = photo.getBoundingClientRect();
+  const x = e.detail ? (e.clientX - rect.left) / rect.width : 0.5;
+  const y = e.detail ? (e.clientY - rect.top) / rect.height : 0.5;
+  const zoomed = photoStage.classList.toggle('zoomed');
+  photo.setAttribute('aria-label',zoomed ? t(['缩小照片','Zoom out']) : t(['放大照片','Zoom in']));
+  photoStage.scrollLeft = photo.offsetWidth * x - photoStage.clientWidth / 2;
+  photoStage.scrollTop = photo.offsetHeight * y - photoStage.clientHeight / 2;
+});
+photoStage.addEventListener('keydown',e=>{
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    e.target.click();
   }
 });
 outletFilter.addEventListener('change',renderNews);
